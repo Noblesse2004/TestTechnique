@@ -1,0 +1,21 @@
+{
+  "id": "event-management-local",
+  "name": "Event Management - Local",
+  "values": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "enabled": true
+    },
+    {
+      "key": "event_id",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "registration_id",
+      "value": "",
+      "enabled": true
+    }
+  ]
+}

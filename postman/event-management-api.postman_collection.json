@@ -1,0 +1,216 @@
+{
+  "info": {
+    "name": "Event Management API",
+    "description": "Collection complète pour l'API de gestion d'évènements",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Événements",
+      "item": [
+        {
+          "name": "Lister les évènements",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/events",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events"]
+            }
+          }
+        },
+        {
+          "name": "Rechercher des évènements",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/events?search=tech",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events"],
+              "query": [{ "key": "search", "value": "tech" }]
+            }
+          }
+        },
+        {
+          "name": "Filtrer par date",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/events?date=2025-09-15",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events"],
+              "query": [{ "key": "date", "value": "2025-09-15" }]
+            }
+          }
+        },
+        {
+          "name": "Créer un évènement",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/events",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Conférence Tech Paris\",\n  \"description\": \"Une conférence sur les nouvelles technos\",\n  \"date\": \"2025-09-15T09:00:00\",\n  \"location\": \"Paris, France\",\n  \"capacity\": 100\n}"
+            }
+          }
+        },
+        {
+          "name": "Créer un évènement (capacité 1 - pour tester complet)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/events",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Petit Atelier\",\n  \"description\": \"Atelier limité à 1 personne\",\n  \"date\": \"2025-10-01T14:00:00\",\n  \"location\": \"Lyon\",\n  \"capacity\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Récupérer un évènement",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/events/{{event_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events", "{{event_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Modifier un évènement",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/events/{{event_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events", "{{event_id}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Conférence Tech Paris - Mise à jour\",\n  \"capacity\": 150\n}"
+            }
+          }
+        },
+        {
+          "name": "Supprimer un évènement",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/events/{{event_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events", "{{event_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Récupérer un évènement inexistant (404)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/events/id-inexistant",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events", "id-inexistant"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inscriptions",
+      "item": [
+        {
+          "name": "Inscrire un participant (succès)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/events/{{event_id}}/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events", "{{event_id}}", "register"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Jean\",\n  \"lastName\": \"Dupont\",\n  \"email\": \"jean.dupont@email.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Inscrire même email (409 - email dupliqué)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/events/{{event_id}}/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events", "{{event_id}}", "register"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Jean\",\n  \"lastName\": \"Dupont\",\n  \"email\": \"jean.dupont@email.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Inscrire quand évènement complet (422)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/events/{{event_id}}/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events", "{{event_id}}", "register"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Marie\",\n  \"lastName\": \"Curie\",\n  \"email\": \"marie.curie@email.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Liste des participants",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/events/{{event_id}}/registrations",
+              "host": ["{{base_url}}"],
+              "path": ["api", "events", "{{event_id}}", "registrations"]
+            }
+          }
+        },
+        {
+          "name": "Annuler une inscription",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/registrations/{{registration_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "registrations", "{{registration_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Annuler inscription inexistante (404)",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/registrations/id-inexistant",
+              "host": ["{{base_url}}"],
+              "path": ["api", "registrations", "id-inexistant"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
