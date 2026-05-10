@@ -141,7 +141,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"firstName\": \"Jean\",\n  \"lastName\": \"Dupont\",\n  \"email\": \"jean.dupont@email.com\"\n}"
+              "raw": "{\n  \"firstName\": \"Ariel\",\n  \"lastName\": \"Kabore\",\n  \"email\": \"ariel.kabore@gmail.com\"\n}"
             }
           }
         },
@@ -157,7 +157,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"firstName\": \"Jean\",\n  \"lastName\": \"Dupont\",\n  \"email\": \"jean.dupont@email.com\"\n}"
+              "raw": "{\n  \"firstName\": \"Ariel\",\n  \"lastName\": \"Kabore\",\n  \"email\": \"ariel.kabore@gmail.com\"\n}"
             }
           }
         },
@@ -173,7 +173,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"firstName\": \"Marie\",\n  \"lastName\": \"Curie\",\n  \"email\": \"marie.curie@email.com\"\n}"
+              "raw": "{\n  \"firstName\": \"Evrard\",\n  \"lastName\": \"Kobende\",\n  \"email\": \"evrard.kobende@gmail.com\"\n}"
             }
           }
         },

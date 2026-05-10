@@ -13,9 +13,9 @@ EVENT_PAYLOAD = {
     "capacity": 2,
 }
 
-PARTICIPANT_1 = {"firstName": "Alice", "lastName": "Martin", "email": "alice@test.com"}
-PARTICIPANT_2 = {"firstName": "Bob", "lastName": "Dupont", "email": "bob@test.com"}
-PARTICIPANT_3 = {"firstName": "Charlie", "lastName": "Durand", "email": "charlie@test.com"}
+PARTICIPANT_1 = {"firstName": "Ariel", "lastName": "Kabore", "email": "ariel.kabore@gmail.com"}
+PARTICIPANT_2 = {"firstName": "Desire", "lastName": "Ouedraogo", "email": "desire.ouedraogo@gmail.com"}
+PARTICIPANT_3 = {"firstName": "Stephane", "lastName": "Koura", "email": "stephane.koura@gmail.com"}
 
 
 @pytest.fixture(autouse=True)
