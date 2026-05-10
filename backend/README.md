@@ -123,9 +123,9 @@ curl "http://localhost:8000/api/events?search=tech"
 curl -X POST http://localhost:8000/api/events/{id}/register \
   -H "Content-Type: application/json" \
   -d '{
-    "firstName": "Jean",
-    "lastName": "Dupont",
-    "email": "jean.dupont@email.com"
+    "firstName": "Armand",
+    "lastName": "Ouedraogo",
+    "email": "ouedraogoarmand41@gmail.com"
   }'
 ```
 
